@@ -9,7 +9,8 @@ change what it does.
 Find events in the next 8 weeks in or near Los Gigantes and write each one as a
 Markdown file in `src/content/events/` with `draft: false`, so it goes live on the next
 push. The only exception: an event with a `CHECK:` line stays `draft: true` until a human
-resolves it. Never commit, push or deploy anything.
+resolves it. Finish by committing and pushing the event files (see Finish), so they go live
+without anyone having to push them.
 
 ## Area
 
@@ -133,7 +134,14 @@ Rules:
 ## Finish
 
 1. Run `npm run build` and fix any schema errors in the files you wrote.
-2. Reply with a short summary: events added (title, date, file name), events updated,
+2. If the build passes and anything in `src/content/events/` changed, commit and push it to
+   `main` (Cloudflare Pages deploys on push):
+   - `git pull --rebase` first; if that fails or leaves conflicts, stop and say so in the summary.
+   - Stage only `src/content/events/` (never `git add -A`); leave any other changes alone.
+   - Commit message: `Add N upcoming events from the event finder run` (or `Update events
+     from the event finder run` if you only changed existing files), then `git push`.
+   - If the build fails, don't commit; say what failed in the summary.
+3. Reply with a short summary: events added (title, date, file name), events updated,
    sources that failed or were skipped by robots.txt, and anything marked `CHECK:` (left
    as a draft).
    If nothing new was found, say so in one line.
