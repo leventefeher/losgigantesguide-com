@@ -14,13 +14,14 @@ const {
 } = Astro.props;
 
 const baseClasses =
-  'inline-block px-6 py-2.5 rounded-md text-base font-medium font-sans no-underline transition-opacity hover:opacity-90 focus-visible:outline-[3px] focus-visible:outline-offset-2';
+  'inline-block px-6 py-2.5 rounded-md text-base font-medium font-sans no-underline transition focus-visible:outline-[3px] focus-visible:outline-offset-2';
 
 const variantClasses: Record<string, string> = {
-  primary: 'bg-sunset-coral text-sea-salt',
-  dark: 'bg-cliff-deep text-sea-salt',
-  secondary: 'bg-transparent text-cliff-deep border border-[1.5px] border-cliff-deep',
-  ghost: 'bg-transparent text-cliff-deep border border-[1.5px] border-border',
+  // Coral darkens on hover; fading it with opacity would drop contrast below AA.
+  primary: 'bg-sunset-coral text-sea-salt hover:bg-sunset-coral-dark',
+  dark: 'bg-cliff-deep text-sea-salt hover:opacity-90',
+  secondary: 'bg-transparent text-cliff-deep border border-[1.5px] border-cliff-deep hover:opacity-90',
+  ghost: 'bg-transparent text-cliff-deep border border-[1.5px] border-border hover:opacity-90',
 };
 
 const classes = [baseClasses, variantClasses[variant], extraClass].join(' ');

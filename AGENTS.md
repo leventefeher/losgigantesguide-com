@@ -34,7 +34,8 @@ The Keystatic CMS (`/keystatic`) needs the node adapter and only works in local 
 | `--color-atlantic` | `#2E8FAA` | Large-text UI elements (nav, category labels ≥18px bold) only — NOT normal body text (3.7:1 insufficient) |
 | `--color-sky-water` | `#7DD4E8` | Accent on dark/volcanic backgrounds ONLY — BANNED as text on light backgrounds (2.1:1 fails WCAG AA) |
 | `--color-sky-water-light` | `#97DDED` | Small text on volcanic, e.g. the logo tagline (4.85:1 ✓). Plain sky-water is only 4.35:1 there, too low for text under 18px |
-| `--color-sunset-coral` | `#C85A2A` | CTAs, dance lessons |
+| `--color-sunset-coral` | `#B04F25` | CTAs, dance lessons. Sea-salt text on it: 4.98:1 ✓ (was `#C85A2A`, 4.01:1, which failed) |
+| `--color-sunset-coral-dark` | `#984420` | Hover for coral buttons (6.24:1). Don't fade coral buttons with opacity on hover: it drops below AA |
 | `--color-golden-hour` | `#E8A830` | Warm highlights |
 | `--color-sea-salt` | `#FDF8F0` | Page background |
 | `--color-volcanic` | `#2A5C70` | Nav bar background |

@@ -14,7 +14,10 @@
   --color-sky-water: #7DD4E8;
   /* Lighter sky-water for small text on volcanic: 4.85:1 (sky-water itself is only 4.35:1, fails AA at 12px) */
   --color-sky-water-light: #97DDED;
-  --color-sunset-coral: #C85A2A;
+  /* Darkened from #C85A2A (4.01:1) so sea-salt text on it passes WCAG AA: 4.98:1 */
+  --color-sunset-coral: #B04F25;
+  /* Hover for coral buttons (6.24:1). Fading with opacity instead lightened it to 4.16:1 */
+  --color-sunset-coral-dark: #984420;
   --color-golden-hour: #E8A830;
   --color-sea-salt: #FDF8F0;
   --color-sea-salt-dark: #F5EDD8;
