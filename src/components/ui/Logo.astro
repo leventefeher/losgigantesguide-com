@@ -7,9 +7,9 @@ interface Props {
 const { variant = 'light', class: extraClass = '' } = Astro.props;
 
 // light variant: cliff-deep line1 + coral line2 (on sea-salt background)
-// dark variant: sea-salt line1 + sky-water line2 (on cliff-deep/volcanic background)
+// dark variant: sea-salt line1 + sky-water-light line2 (on volcanic background; 4.85:1, passes AA for small text)
 const line1Class = variant === 'dark' ? 'text-sea-salt' : 'text-cliff-deep';
-const line2Class = variant === 'dark' ? 'text-sky-water' : 'text-sunset-coral';
+const line2Class = variant === 'dark' ? 'text-sky-water-light' : 'text-sunset-coral';
 ---
 
 <div class:list={['logo-mark', extraClass]}>

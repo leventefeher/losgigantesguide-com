@@ -33,6 +33,7 @@ The Keystatic CMS (`/keystatic`) needs the node adapter and only works in local 
 | `--color-cliff-deep` | `#1A6B8A` | Primary, headers, hero bg, body text (~5.3:1 on sea-salt) |
 | `--color-atlantic` | `#2E8FAA` | Large-text UI elements (nav, category labels ≥18px bold) only — NOT normal body text (3.7:1 insufficient) |
 | `--color-sky-water` | `#7DD4E8` | Accent on dark/volcanic backgrounds ONLY — BANNED as text on light backgrounds (2.1:1 fails WCAG AA) |
+| `--color-sky-water-light` | `#97DDED` | Small text on volcanic, e.g. the logo tagline (4.85:1 ✓). Plain sky-water is only 4.35:1 there, too low for text under 18px |
 | `--color-sunset-coral` | `#C85A2A` | CTAs, dance lessons |
 | `--color-golden-hour` | `#E8A830` | Warm highlights |
 | `--color-sea-salt` | `#FDF8F0` | Page background |
@@ -50,6 +51,7 @@ The Keystatic CMS (`/keystatic`) needs the node adapter and only works in local 
 - Body text uses `--cliff-deep` on `--sea-salt` (~5.3:1) ✓ WCAG AA
 - `--atlantic` passes AA Large (3.7:1) for nav items ≥18px bold
 - `--sky-water` fails AA on light backgrounds — decorative/dark-bg only
+- `--sky-water` is 4.35:1 on volcanic, so small text there uses `--sky-water-light` (4.85:1)
 
 ## Voice & Tone
 

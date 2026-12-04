@@ -12,6 +12,8 @@
   --color-cliff-deep: #1A6B8A;
   --color-atlantic: #2E8FAA;
   --color-sky-water: #7DD4E8;
+  /* Lighter sky-water for small text on volcanic: 4.85:1 (sky-water itself is only 4.35:1, fails AA at 12px) */
+  --color-sky-water-light: #97DDED;
   --color-sunset-coral: #C85A2A;
   --color-golden-hour: #E8A830;
   --color-sea-salt: #FDF8F0;
