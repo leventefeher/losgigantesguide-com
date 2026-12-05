@@ -32,7 +32,7 @@ The Keystatic CMS (`/keystatic`) needs the node adapter and only works in local 
 |---|---|---|
 | `--color-cliff-deep` | `#1A6B8A` | Primary, headers, hero bg, body text (~5.3:1 on sea-salt) |
 | `--color-atlantic` | `#2E8FAA` | Large-text UI elements (nav, category labels ≥18px bold) only — NOT normal body text (3.7:1 insufficient) |
-| `--color-sky-water` | `#7DD4E8` | Accent on dark/volcanic backgrounds ONLY — BANNED as text on light backgrounds (2.1:1 fails WCAG AA) |
+| `--color-sky-water` | `#7DD4E8` | Decorative only. Not used as text anywhere: it fails AA on light backgrounds (2.1:1), on volcanic at small sizes (4.35:1), and over photos even behind a heavy scrim |
 | `--color-sky-water-light` | `#97DDED` | Small text on volcanic, e.g. the logo tagline (4.85:1 ✓). Plain sky-water is only 4.35:1 there, too low for text under 18px |
 | `--color-sunset-coral` | `#B04F25` | CTAs, dance lessons. Sea-salt text on it: 4.98:1 ✓ (was `#C85A2A`, 4.01:1, which failed) |
 | `--color-sunset-coral-dark` | `#984420` | Hover for coral buttons (6.24:1). Don't fade coral buttons with opacity on hover: it drops below AA |
@@ -53,6 +53,17 @@ The Keystatic CMS (`/keystatic`) needs the node adapter and only works in local 
 - `--atlantic` passes AA Large (3.7:1) for nav items ≥18px bold
 - `--sky-water` fails AA on light backgrounds — decorative/dark-bg only
 - `--sky-water` is 4.35:1 on volcanic, so small text there uses `--sky-water-light` (4.85:1)
+- Never fade a card that contains text with `opacity-*` to mark it as past, closed or
+  cancelled: the opacity multiplies through to the text and drops it under AA (the past
+  events list at `opacity-75` measured 3.55:1). Mute the card with `bg-sea-salt-dark`
+  instead (cliff-deep on it is 5.1:1) and grey the photo with `grayscale`, so the text
+  keeps full strength
+- Text over a photo (the home hero, the category cards) is only as readable as the
+  brightest pixel behind it, and both photos have near-white areas right behind the
+  text. Those two scrims are set from measured minimums (hero 0.88 at the eyebrow,
+  cards 0.82 at the description) and sit at 0.88-0.92 with a margin. Verified at 375,
+  820 and 1440px. Don't lighten a scrim or move text over an image without re-measuring
+  against the composited pixels — a colour value alone won't tell you
 
 ## Voice & Tone
 

@@ -53,9 +53,9 @@ const byMonth = Map.groupBy(upcoming, (e) => monthFormat.format(e.data.startDate
     {past.length > 0 && (
       <section class="mt-12">
         <h2 class="font-serif font-bold text-cliff-deep text-2xl mb-4">Recent events</h2>
-        <ul class="flex flex-col gap-4 list-none p-0 m-0 opacity-75" role="list">
+        <ul class="flex flex-col gap-4 list-none p-0 m-0" role="list">
           {past.map((event) => (
-            <li><EventCard event={event} /></li>
+            <li><EventCard event={event} muted /></li>
           ))}
         </ul>
       </section>

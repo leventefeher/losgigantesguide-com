@@ -28,8 +28,10 @@ const Heading = `h${headingLevel}` as 'h2' | 'h3' | 'h4';
 
 <article
   class:list={[
-    'bg-white border border-border rounded-xl overflow-hidden flex flex-col',
-    status === 'closed' ? 'opacity-60' : '',
+    'border border-border rounded-xl overflow-hidden flex flex-col',
+    // Closed places read as secondary via the card background and a greyed photo.
+    // Fading the whole card dropped the text under WCAG AA.
+    status === 'closed' ? 'bg-sea-salt-dark' : 'bg-white',
   ]}
 >
   <!-- Cover image -->
@@ -43,7 +45,10 @@ const Heading = `h${headingLevel}` as 'h2' | 'h3' | 'h4';
         loading="lazy"
         decoding="async"
         formats={['avif', 'webp']}
-        class="w-full h-48 object-cover transition-transform duration-300 hover:scale-105"
+        class:list={[
+          'w-full h-48 object-cover transition-transform duration-300 hover:scale-105',
+          status === 'closed' && 'grayscale',
+        ]}
       />
     </a>
   ) : (

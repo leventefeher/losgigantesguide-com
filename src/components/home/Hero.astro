@@ -31,20 +31,26 @@ const { image, imageAlt = '' } = Astro.props;
         class="absolute inset-0 w-full h-full object-cover"
         aria-hidden={imageAlt === '' ? 'true' : undefined}
       />
-      {/* Gradient overlay — darkest in the centre where text sits, eases toward edges */}
-      <div class="absolute inset-0 bg-gradient-to-b from-cliff-deep/60 via-cliff-deep/75 to-cliff-deep/60" aria-hidden="true" />
+      {/*
+        Scrim. The cliff photo is near-white sky right behind the text, so the
+        overlay has to carry the text on its own. Measured against the brightest
+        pixel under each block, the minimum that clears AA is 0.88 at the eyebrow,
+        0.84 at the tagline and 0.81 at the outline button, so the whole band sits
+        at 0.90-0.92. Don't lighten these without re-measuring.
+      */}
+      <div class="absolute inset-0 bg-gradient-to-b from-cliff-deep/90 via-cliff-deep/92 to-cliff-deep/90" aria-hidden="true" />
     </>
   )}
 
   {/* Content sits above the overlay */}
   <div class="relative z-10">
-    <p class="text-sky-water text-sm font-semibold tracking-widest uppercase mb-4">
+    <p class="text-sea-salt text-sm font-semibold tracking-widest uppercase mb-4">
       Los Gigantes, Tenerife
     </p>
     <h1 class="font-serif text-sea-salt font-bold mb-6" style="font-size: clamp(2rem, 5vw + 1rem, 3.2rem); line-height: 1.15;">
       Make the most of your stay in Los Gigantes
     </h1>
-    <p class="text-sky-water text-lg max-w-xl mx-auto mb-8 leading-relaxed">
+    <p class="text-sea-salt text-lg max-w-xl mx-auto mb-8 leading-relaxed">
       Los Gigantes, like a local.
     </p>
     <div class="flex flex-wrap gap-4 justify-center">

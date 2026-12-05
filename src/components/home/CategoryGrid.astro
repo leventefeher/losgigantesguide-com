@@ -34,12 +34,18 @@ const categories = [
               loading="lazy"
               class="w-full h-44 object-cover transition-transform duration-300 group-hover:scale-105"
             />
-            <div class="absolute inset-0 bg-gradient-to-t from-volcanic/90 via-volcanic/40 to-transparent" aria-hidden="true" />
+            {/*
+              Scrim. Title and description sit between 9% and 48% up from the bottom,
+              and over a white-ish photo the description needs 0.82 there to clear
+              4.5:1, so the bottom half holds 0.88-0.92 and only fades above the text.
+              Don't lighten these without re-measuring.
+            */}
+            <div class="absolute inset-0 bg-gradient-to-t from-volcanic/92 via-volcanic/88 to-transparent" aria-hidden="true" />
             <div class="absolute bottom-0 left-0 right-0 p-4">
               <h3 class="font-serif font-bold text-sea-salt text-lg leading-snug mb-1">
                 {label}
               </h3>
-              <p class="text-sky-water text-xs leading-relaxed line-clamp-2">{description}</p>
+              <p class="text-sea-salt text-xs leading-relaxed line-clamp-2">{description}</p>
             </div>
           </a>
         </li>

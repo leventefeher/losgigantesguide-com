@@ -5,9 +5,11 @@ import { formatDateRange, formatTimeRange, lastDay } from '../data/events';
 interface Props {
   event: CollectionEntry<'events'>;
   headingLevel?: 2 | 3;
+  /** Past events: a dimmer card, never dimmer text (opacity would break WCAG AA). */
+  muted?: boolean;
 }
 
-const { event, headingLevel = 3 } = Astro.props;
+const { event, headingLevel = 3, muted = false } = Astro.props;
 const { title, description, startDate, venue, price, status } = event.data;
 
 const href = `/events/${event.id}/`;
@@ -15,13 +17,16 @@ const Heading = `h${headingLevel}` as 'h2' | 'h3';
 const day = startDate.getUTCDate();
 const month = startDate.toLocaleString('en-GB', { month: 'short', timeZone: 'UTC' });
 const time = formatTimeRange(event);
+// Cancelled and past events read as secondary via the card background, so the
+// text keeps full strength: cliff-deep on sea-salt-dark is 5.1:1 (AA).
+const isMuted = muted || status === 'cancelled';
 ---
 
 <article
   data-event-ends={lastDay(event)}
   class:list={[
-    'bg-white border border-border rounded-xl p-5 flex gap-5 items-start',
-    status === 'cancelled' && 'opacity-60',
+    'border border-border rounded-xl p-5 flex gap-5 items-start',
+    isMuted ? 'bg-sea-salt-dark' : 'bg-white',
   ]}
 >
   <!-- Calendar date block -->
