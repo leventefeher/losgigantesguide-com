@@ -48,13 +48,21 @@ const {
         set:html={JSON.stringify(Array.isArray(jsonLd) ? jsonLd : [jsonLd])}
       />
     )}
-    <!-- Google Analytics 4 -->
-    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}></script>
-    <script is:inline define:vars={{ GA_ID }}>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() { window.dataLayer.push(arguments); }
-      gtag('js', new Date());
-      gtag('config', GA_ID, { anonymize_ip: true });
+    <!-- Google Analytics: only on the live domain, never for Claude's in-app browser or automated browsers -->
+    <script is:inline define:vars={{ GA_ID: GA_ID }}>
+      (function () {
+        var live = ['losgigantesguide.com', 'www.losgigantesguide.com'].indexOf(location.hostname) !== -1;
+        var bot = navigator.webdriver || /\bClaude\/|HeadlessChrome/.test(navigator.userAgent);
+        if (!live || bot) return;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', GA_ID, { anonymize_ip: true });
+      })();
     </script>
   </head>
   <body>
