@@ -7,6 +7,8 @@ phone: "+34 660 713 295"
 website: "https://tenerifemovement.com/"
 tags:
   - fitness
+coverImage: ./tenerife-movement-studio.jpg
+coverImageAlt: "Illustration of a fitness studio with suspension straps, a mat, kettlebells and a Pilates ring, looking out on the Los Gigantes cliffs"
 priceRange: "€"
 featured: false
 publishedAt: 2026-10-28
