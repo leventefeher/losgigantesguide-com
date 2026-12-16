@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
 
+# A plain-text map of the guide for AI assistants: https://losgigantesguide.com/llms.txt
+
 Sitemap: https://losgigantesguide.com/sitemap-index.xml
